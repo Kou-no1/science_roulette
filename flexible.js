@@ -18,7 +18,7 @@ function bootFlexible(){
  function download(text,name,type){const url=URL.createObjectURL(new Blob([text],{type})),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
  function openDialog(id){focusReturn=document.activeElement;$(id).showModal();}
  function closeDialog(id){$(id).close();}
- for(const id of ["flex-history-dialog","flex-project-dialog"])$(id).addEventListener("close",()=>{if(focusReturn?.isConnected)focusReturn.focus();focusReturn=null;});
+ for(const id of ["flex-history-dialog","flex-project-dialog"])$(id).addEventListener("close",()=>{if(focusReturn?.isConnected&&!focusReturn.closest("[hidden]"))focusReturn.focus();focusReturn=null;});
  loadSettings();
  const current=()=>scope==="single"?single:groups[selected];
  function setCurrent(c){if(scope==="single")single=c;else groups[selected]=c;}
