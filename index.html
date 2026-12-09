@@ -13,6 +13,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <script src="./pwa.js" defer></script>
+<script src="./projection-fullscreen.js" defer></script>
 </head>
 <body>
 <main class="app" id="app">
@@ -73,11 +74,14 @@
    <button type="button" class="secondary" id="back">次の抽選の準備をする</button>
   </div>
  </section>
- <footer>班の役割ルーレット <span class="version">v2.3.1</span><p id="pwa-status" class="pwa-status" role="status" hidden></p><a href="./guide.html" class="guide-link">使い方・オフライン利用について</a></footer>
+ <footer>班の役割ルーレット <span class="version">v2.3.2</span><p id="pwa-status" class="pwa-status" role="status" hidden></p><a href="./guide.html" class="guide-link">使い方・オフライン利用について</a></footer>
 </main>
 <dialog id="projection" aria-labelledby="projection-title">
- <div class="dialog-head"><div><p class="eyebrow" id="project-group"></p><h2 id="projection-title">今回の役割分担</h2></div><button type="button" class="secondary close" data-close="projection">閉じる</button></div>
+ <div class="projection-stage" data-projection-stage>
+ <div class="dialog-head projection-toolbar"><div><p class="eyebrow" id="project-group"></p><h2 id="projection-title">今回の役割分担</h2></div><div class="projection-controls"><button type="button" class="projection-fullscreen" data-fullscreen-toggle aria-pressed="false"><span aria-hidden="true">⛶</span> <span data-fullscreen-label>全画面表示</span></button><button type="button" class="secondary close" data-close="projection">閉じる</button></div></div>
+ <p class="projection-fullscreen-note" data-fullscreen-note role="status" hidden></p>
  <div id="project-cards" class="result-grid project-grid"></div>
+ </div>
 </dialog>
 <dialog id="history" aria-labelledby="history-title">
  <div class="dialog-head"><h2 id="history-title">班の記録</h2><button type="button" class="secondary close" data-close="history">閉じる</button></div>

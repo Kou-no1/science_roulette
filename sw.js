@@ -1,10 +1,10 @@
 "use strict";
 // Increment the cache release for EVERY changed app shell file.
-const VERSION="2.3.1";
+const VERSION="2.3.2";
 const SCOPE=new URL(self.registration.scope);
 const PREFIX="manabitane-science-roulette:"+SCOPE.href+":";
 const CACHE=PREFIX+VERSION;
-const ASSETS=["index.html","flexible.html","guide.html","style.css","flexible.css","roulette-core.js","app.js","flexible-core.js","history-core.js","effects.js","flexible.js","pwa.js","manifest.webmanifest","favicon.svg","icon-192.png","icon-512.png"];
+const ASSETS=["index.html","flexible.html","guide.html","style.css","flexible.css","roulette-core.js","app.js","flexible-core.js","history-core.js","effects.js","flexible.js","pwa.js","projection-fullscreen.js","manifest.webmanifest","favicon.svg","icon-192.png","icon-512.png"];
 const allowed=new Map(ASSETS.map(name=>{const url=new URL(name,SCOPE);return [url.pathname,url.href];}));
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(ASSETS.map(name=>new Request(new URL(name,SCOPE).href,{cache:"reload",credentials:"same-origin"})));}catch(error){await caches.delete(CACHE);throw error;}})());

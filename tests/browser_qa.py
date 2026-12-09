@@ -77,6 +77,31 @@ def attach_errors(page, label):
     page.on("pageerror", lambda exc: errors.append(label + ": " + str(exc)))
 
 
+def projection_fullscreen(page, dialog, close_selector, name, key):
+    button = page.locator(dialog + " [data-fullscreen-toggle]")
+    stage = page.locator(dialog + " [data-projection-stage]")
+    before = get_state(page, key)
+    expect(button).to_contain_text("全画面表示")
+    check(button.bounding_box()["height"] >= 48, name + " fullscreen target")
+    button.click()
+    page.wait_for_function("(selector) => document.fullscreenElement === document.querySelector(selector)", arg=dialog + " [data-projection-stage]")
+    expect(button).to_contain_text("全画面解除")
+    expect(button).to_have_attribute("aria-pressed", "true")
+    # Verify a real click hits the button while the stage is in the browser top layer.
+    check(button.evaluate("(b) => {const r=b.getBoundingClientRect();return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}"), name + " fullscreen controls clickable")
+    page.screenshot(path=str(OUT / (name + "-fullscreen.png")))
+    button.click()
+    page.wait_for_function("document.fullscreenElement === null")
+    expect(button).to_contain_text("全画面表示")
+    check(stage.is_visible(), name + " exit keeps projection open")
+    button.click()
+    page.wait_for_function("Boolean(document.fullscreenElement)")
+    page.locator(close_selector).click()
+    page.wait_for_function("document.fullscreenElement === null")
+    expect(page.locator(dialog)).to_be_hidden()
+    check(get_state(page, key) == before, name + " data unchanged by fullscreen")
+
+
 def standard(page, url):
     page.goto(url)
     expect(page.locator("#roles .role-row")).to_have_count(4)
@@ -96,8 +121,7 @@ def standard(page, url):
     expect(page.locator("#result")).to_be_visible()
     click(page, "#project")
     expect(page.locator("#projection")).to_be_visible()
-    page.keyboard.press("Escape")
-    expect(page.locator("#projection")).to_be_hidden()
+    projection_fullscreen(page, "#projection", '#projection [data-close="projection"]', "standard", STD)
     click(page, "#back")
     before = get_state(page, STD)
     check(bool(before), "standard local storage")
@@ -122,8 +146,7 @@ def flexible(page, url, before):
     check(first["classes"]["5年1組"]["history"][0]["unit"] == "物のとけ方", "unit history")
     click(page, "#project-flex")
     expect(page.locator("#flex-project-dialog")).to_be_visible()
-    click(page, "#close-flex-project")
-    expect(page.locator("#flex-project-dialog")).to_be_hidden()
+    projection_fullscreen(page, "#flex-project-dialog", "#close-flex-project", "flexible", FLEX)
     with page.expect_download() as item:
         click(page, "#csv-flex")
     csv = Path(item.value.path()).read_text(encoding="utf-8-sig")
