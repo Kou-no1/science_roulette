@@ -1,9 +1,10 @@
 "use strict";
 function bootFlexible(){
- const core=globalThis.FlexibleCore,hc=globalThis.HistoryCore,$=id=>document.getElementById(id);
+ const core=globalThis.FlexibleCore,hc=globalThis.HistoryCore,effects=globalThis.RouletteEffects,$=id=>document.getElementById(id);
  const colors=["#3936a4","#14654e","#a43f20","#a12b5c","#126785","#725216"],tints=["#eeedff","#e5f6ee","#fff0e8","#fcecf3","#e5f5fb","#fcf5dc"];
  let scope="single",single=core.fresh(),groupCount=4,selected=0,groups=Array.from({length:8},()=>core.fresh()),results=[],busy=false;
- let data=hc.empty(),writable=true,recordScope="single",recordUnit="",recordClass="",recordTime="",animationTimer=null,focusReturn=null;
+ let data=hc.empty(),writable=true,recordScope="single",recordUnit="",recordClass="",recordTime="",animationTimer=null,focusReturn=null,effectMode="instant";
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
  function saveNotice(msg){$("flex-save-status").textContent=msg;$("flex-save-status").hidden=!msg;}
  try{const raw=localStorage.getItem(hc.KEY);if(raw!==null)data=hc.decode(raw);}catch{writable=false;saveNotice("拡張モードの保存を読み込めません。元の記録を上書きせず、今回の操作だけ利用できます。");}
  function persist(){
@@ -51,6 +52,9 @@ function bootFlexible(){
   status.className="cycle-summary"+(error?" blocked":"");
   const roles=core.roles(c).length,people=core.members(c).length;
   status.textContent=error||((scope==="batch"?"全"+groupCount+"班の設定ができました。 ":"")+roles+"役割を"+people+"人に割り当てます。"+(roles>people?" 一部の人が兼任します。":" 1人1役割です。")+(scope==="batch"?"（表示中の班）":""));
+  const effectRoot=$("effect-choices"),effectFocus=effectRoot.contains(document.activeElement)?document.activeElement?.dataset?.effect:undefined;
+  effectRoot.replaceChildren();
+  for(const choice of effects.choices){const b=button("",effectMode===choice.id,()=>{effectMode=choice.id;render();});b.dataset.effect=choice.id;b.append(el("strong","",choice.name),el("small","",choice.desc));effectRoot.append(b);if(effectFocus===choice.id)b.focus({preventScroll:true});}
   $("draw").disabled=!!error||busy;
   $("draw").textContent=scope==="batch"?groupCount+"班まとめて抽選する":"役割を抽選する";
  }
@@ -76,12 +80,21 @@ function bootFlexible(){
   try{
    const next=scope==="single"?[{group:1,absent:single.absent.slice(),assignments:core.draw(single)}]:core.drawBatch(groups.slice(0,groupCount));
    const when=new Date().toISOString();data=hc.record(data,settings(),unit(),next,when);persist();results=next;recordScope=scope;recordUnit=unit();recordClass=data.selected;recordTime=when;
-   if($("effect-choice").checked&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    $("config-view").hidden=true;$("flex-rolling").hidden=false;$("flex-rolling-title").focus({preventScroll:true});window.scrollTo(0,0);animationTimer=setTimeout(finishAnimation,1200);
+   const frames=effects.plan(effectMode,results,reduce.matches);
+   if(frames.length){
+    $("config-view").hidden=true;$("flex-rolling").hidden=false;$("flex-rolling-title").focus({preventScroll:true});window.scrollTo(0,0);showFrame(frames,0);
    }else finishAnimation();
   }catch(e){busy=false;render();$("config-status").textContent=e.message;}
  });
+ function showFrame(frames,i){
+  if(!busy)return;if(reduce.matches||i>=frames.length){finishAnimation();return;}
+  const f=frames[i],root=$("flex-animation"),cards=el("div","effect-frame-grid");
+  root.replaceChildren(el("h3","",f.title));
+  for(const item of f.items){const card=el("div","effect-frame-card");card.append(el("span","",item.label),el("strong","",item.value));cards.append(card);}
+  root.append(cards);animationTimer=setTimeout(()=>showFrame(frames,i+1),f.duration);
+ }
  function finishAnimation(){if(!busy)return;clearTimeout(animationTimer);animationTimer=null;busy=false;showResults();render();}
+ if(reduce.addEventListener)reduce.addEventListener("change",e=>{if(e.matches&&busy)finishAnimation();});
  $("flex-skip").addEventListener("click",finishAnimation);
  $("return-config").addEventListener("click",()=>{$("flex-result").hidden=true;$("config-view").hidden=false;render();$("config-title").focus({preventScroll:true});window.scrollTo(0,0);});
  $("print-flex").addEventListener("click",()=>window.print());

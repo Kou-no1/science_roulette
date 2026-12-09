@@ -7,7 +7,10 @@
 <title>人数・欠席対応 | 班の役割ルーレット</title>
 <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./flexible.css">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<script src="./flexible-core.js" defer></script><script src="./history-core.js" defer></script><script src="./flexible.js" defer></script>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#eff3ff">
+<script src="./flexible-core.js" defer></script><script src="./history-core.js" defer></script><script src="./effects.js" defer></script><script src="./flexible.js" defer></script><script src="./pwa.js" defer></script>
 </head>
 <body>
 <main class="app">
@@ -51,10 +54,10 @@
 <p class="muted">安全の責任は先生が持ちます。役割に関係なく全員が観察・実験・話し合いに参加します。</p>
 </div>
 <p id="config-status" class="cycle-summary" role="status"></p>
-<div class="effect-settings"><label class="toggle"><input id="effect-choice" type="checkbox"> 抽選の演出を表示する（動き軽減設定を優先）</label></div>
+<div class="effect-settings"><h2>4. 抽選の演出</h2><div id="effect-choices" class="effect-grid" role="group" aria-label="演出を選ぶ"></div><p class="muted">演出で抽選結果は変わりません。動き軽減の設定時はすぐ表示します。</p></div>
 <button type="button" class="primary-button" id="draw">役割を抽選する</button>
 </section>
-<section id="flex-rolling" hidden aria-labelledby="flex-rolling-title"><h2 id="flex-rolling-title" tabindex="-1">役割を決めています</h2><div id="flex-animation" class="draw-preview" aria-hidden="true">理科の役割分担</div><button id="flex-skip" class="secondary wide" type="button">演出をとばして結果を見る</button></section>
+<section id="flex-rolling" hidden aria-labelledby="flex-rolling-title"><h2 id="flex-rolling-title" tabindex="-1">役割を決めています</h2><div id="flex-animation" class="draw-preview" aria-hidden="true"></div><button id="flex-skip" class="secondary wide" type="button">演出をとばして結果を見る</button></section>
 <section id="flex-result" hidden aria-labelledby="flex-result-title">
 <h2 id="flex-result-title" tabindex="-1">役割分担が決まりました</h2><p id="result-summary" class="lead"></p>
 <div id="flex-results"></div>
@@ -65,7 +68,7 @@
 <button class="primary-button" type="button" id="return-config">設定に戻る</button>
 </div>
 </section>
-<footer>班の役割ルーレット v2.2</footer>
+<footer>班の役割ルーレット v2.3<p id="pwa-status" class="pwa-status" role="status" hidden></p><a href="./guide.html" class="guide-link">使い方・オフライン利用について</a></footer>
 </main>
 <dialog id="flex-history-dialog" aria-labelledby="flex-history-title"><div class="dialog-head"><h2 id="flex-history-title">抽選履歴</h2><button class="secondary" type="button" id="close-flex-history">閉じる</button></div><label class="toggle"><input id="unit-filter" type="checkbox"> 現在の単元だけ表示</label><div id="flex-history-list"></div></dialog>
 <dialog id="flex-project-dialog" aria-labelledby="flex-project-title"><div class="dialog-head"><h2 id="flex-project-title">役割分担</h2><button class="secondary" type="button" id="close-flex-project">閉じる</button></div><div id="flex-project-content"></div></dialog>

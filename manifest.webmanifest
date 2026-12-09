@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "班の役割ルーレット",
+  "short_name": "役割ルーレット",
+  "lang": "ja",
+  "description": "理科の班活動・役割分担ツール",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff3ff",
+  "theme_color": "#3936a4",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
