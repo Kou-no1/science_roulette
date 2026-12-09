@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="理科の役割分担を欠席や班の人数に合わせて調整する。2〜6人班と一括抽選。">
+<title>人数・欠席対応 | 班の役割ルーレット</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./flexible.css">
+<script src="./flexible-core.js" defer></script><script src="./flexible.js" defer></script>
+</head>
+<body>
+<main class="app">
+<header class="head"><div><p class="eyebrow">理科の授業 / 拡張モード</p><h1>人数・欠席に合わせる</h1><p class="lead">理科の4つの役割はそのまま。出席者に公平に分けます。</p></div></header>
+<a href="./index.html" class="secondary back-link">‹ 標準4人班へ戻る</a>
+<p class="cycle-summary">標準モードの保存・ローテーションには影響しません。この画面の設定と結果はページ内だけに保持します。</p>
+<section id="config-view" aria-labelledby="config-title">
+<h2 id="config-title" tabindex="-1">1. 抽選する範囲</h2>
+<div class="modes" id="scope" role="group" aria-label="抽選範囲">
+<button type="button" class="mode primary" data-scope="single" aria-pressed="true"><span class="preview" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></span><span class="mode-copy"><strong>この班だけ</strong><span>欠席や人数に合わせて抽選</span></span></button>
+<button type="button" class="mode" data-scope="batch" aria-pressed="false"><span class="preview" aria-hidden="true"><span>1班</span><span>2班</span><span>3班</span><span>4班</span></span><span class="mode-copy"><strong>クラスの全班</strong><span>最大8班をまとめて抽選</span></span></button>
+</div>
+<div id="batch-settings" class="panel setting-pad" hidden>
+<h3>班の数</h3><div id="group-count" class="choice-grid" role="group" aria-label="班の数"></div>
+<p class="muted">班を選び、人数・欠席・追加役割を個別に設定します。</p>
+<div id="group-tabs" class="choice-grid" role="group" aria-label="設定する班"></div>
+<button class="secondary" type="button" id="apply-all">現在の班の設定を全班にコピーする</button>
+</div>
+<div class="panel setting-pad">
+<h2 id="member-title">2. この班の人数と出席者</h2>
+<div id="sizes" class="choice-grid" role="group" aria-label="班の人数"></div>
+<p class="muted">欠席している番号を押して除外します。もう一度押すと出席に戻ります。</p>
+<div id="attendance" class="attendance-grid" role="group" aria-label="出席・欠席"></div>
+<p id="attendance-summary" class="muted" aria-live="polite"></p>
+</div>
+<div class="panel setting-pad">
+<h2>3. 理科の役割を確認する</h2>
+<p class="muted">いつもの4役割は変更しません。必要に応じて追加の役割を選べます。</p>
+<div id="base-roles" class="base-role-grid"></div>
+<h3>追加の役割（任意）</h3>
+<div id="extra-roles" class="extra-grid" role="group" aria-label="追加役割"></div>
+<p class="muted">安全の責任は先生が持ちます。役割に関係なく全員が観察・実験・話し合いに参加します。</p>
+</div>
+<p id="config-status" class="cycle-summary" role="status"></p>
+<button type="button" class="primary-button" id="draw">役割を抽選する</button>
+</section>
+<section id="flex-result" hidden aria-labelledby="flex-result-title">
+<h2 id="flex-result-title" tabindex="-1">役割分担が決まりました</h2><p id="result-summary" class="lead"></p>
+<div id="flex-results"></div>
+<div class="actions">
+<button class="secondary" type="button" id="print-flex">役割分担表を印刷する</button>
+<button class="secondary" type="button" id="csv-flex">CSVで保存する</button>
+<button class="primary-button" type="button" id="return-config">設定に戻る</button>
+</div>
+</section>
+<footer>班の役割ルーレット v2.1 開発版</footer>
+</main></body></html>
