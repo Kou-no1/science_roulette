@@ -7,7 +7,7 @@ function bootFlexible(){
  function setCurrent(c){if(scope==="single")single=c;else groups[selected]=c;}
  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;}
  function button(label,pressed,action){const b=el("button","",label);b.type="button";b.setAttribute("aria-pressed",String(pressed));b.addEventListener("click",action);return b;}
- function replaceChoices(id,items,selectedValue,action){const target=$(id);const focused=document.activeElement?.dataset?.choice;target.replaceChildren();for(const [value,label] of items){const b=button(label,value===selectedValue,()=>{action(value);render();});b.dataset.choice=String(value);target.append(b);if(focused===String(value))b.focus({preventScroll:true});}}
+ function replaceChoices(id,items,selectedValue,action){const target=$(id);const focused=target.contains(document.activeElement)?document.activeElement?.dataset?.choice:undefined;target.replaceChildren();for(const [value,label] of items){const b=button(label,value===selectedValue,()=>{action(value);render();});b.dataset.choice=String(value);target.append(b);if(focused===String(value))b.focus({preventScroll:true});}}
  function render(){
   const c=current();
   for(const b of document.querySelectorAll("[data-scope]"))b.setAttribute("aria-pressed",String(b.dataset.scope===scope));
