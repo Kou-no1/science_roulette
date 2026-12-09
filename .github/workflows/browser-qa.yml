@@ -34,6 +34,7 @@ jobs:
           node tests/history-core.test.cjs
           node tests/effects.test.cjs
           node tests/sw.test.cjs
+          node tests/projection-fullscreen.test.cjs
       - name: Chromium integration and screen recordings
         run: python tests/browser_qa.py --videos
       - name: Upload QA evidence

@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path");
 async function testSW(source,knownFiles,URLImpl){
- const SCOPE="https://example.github.io/science_roulette/",prefix="manabitane-science-roulette:"+SCOPE+":",cacheName=prefix+"2.3.1";
+ const SCOPE="https://example.github.io/science_roulette/",prefix="manabitane-science-roulette:"+SCOPE+":",cacheName=prefix+"2.3.2";
  let n=0;function ok(v,msg){if(!v)throw Error(msg);n++;}
  function harness(fail=false){
   let records=new Map(),handlers={},network=0;
@@ -14,7 +14,7 @@ async function testSW(source,knownFiles,URLImpl){
   async function request(url,opts={}){let promise;handlers.fetch({request:new Request(url,opts),respondWith:p=>promise=p});return promise?await promise:null;}
   return {records,lifecycle,request,get network(){return network;}};
  }
- const h=harness();await h.lifecycle("install");ok(h.records.has(cacheName),"install new cache");ok(h.records.get(cacheName).size===16,"all 16 assets");
+ const h=harness();await h.lifecycle("install");ok(h.records.has(cacheName),"install new cache");ok(h.records.get(cacheName).size===17,"all 17 assets");
  ok(h.records.has(prefix+"2.2.0"),"old version untouched before activation");ok(h.records.has("unrelated-app"),"other cache untouched");
  await h.lifecycle("activate");ok(!h.records.has(prefix+"2.2.0"),"remove prior own cache");ok(h.records.has("unrelated-app"),"unrelated cache retained");
  ok((await h.request(SCOPE,{mode:"navigate"})).cached===SCOPE+"index.html","root navigation");ok((await h.request(SCOPE+"index.html?from=portal",{mode:"navigate"})).cached===SCOPE+"index.html","query navigation");

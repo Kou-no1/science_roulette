@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="theme-color" content="#eff3ff">
-<script src="./flexible-core.js" defer></script><script src="./history-core.js" defer></script><script src="./effects.js" defer></script><script src="./flexible.js" defer></script><script src="./pwa.js" defer></script>
+<script src="./flexible-core.js" defer></script><script src="./history-core.js" defer></script><script src="./effects.js" defer></script><script src="./flexible.js" defer></script><script src="./pwa.js" defer></script><script src="./projection-fullscreen.js" defer></script>
 </head>
 <body>
 <main class="app">
@@ -69,9 +69,9 @@
 <button class="primary-button" type="button" id="return-config">設定に戻る</button>
 </div>
 </section>
-<footer>班の役割ルーレット v2.3.1<p id="pwa-status" class="pwa-status" role="status" hidden></p><a href="./guide.html" class="guide-link">使い方・オフライン利用について</a></footer>
+<footer>班の役割ルーレット v2.3.2<p id="pwa-status" class="pwa-status" role="status" hidden></p><a href="./guide.html" class="guide-link">使い方・オフライン利用について</a></footer>
 </main>
 <dialog id="flex-history-dialog" aria-labelledby="flex-history-title"><div class="dialog-head"><h2 id="flex-history-title">抽選履歴</h2><button class="secondary" type="button" id="close-flex-history">閉じる</button></div><label class="toggle"><input id="unit-filter" type="checkbox"> 現在の単元だけ表示</label><div id="flex-history-list"></div></dialog>
-<dialog id="flex-project-dialog" aria-labelledby="flex-project-title"><div class="dialog-head"><h2 id="flex-project-title">役割分担</h2><button class="secondary" type="button" id="close-flex-project">閉じる</button></div><div id="flex-project-content"></div></dialog>
+<dialog id="flex-project-dialog" aria-labelledby="flex-project-title"><div class="projection-stage" data-projection-stage><div class="dialog-head projection-toolbar"><h2 id="flex-project-title">役割分担</h2><div class="projection-controls"><button type="button" class="projection-fullscreen" data-fullscreen-toggle aria-pressed="false"><span aria-hidden="true">⛶</span> <span data-fullscreen-label>全画面表示</span></button><button class="secondary" type="button" id="close-flex-project">閉じる</button></div></div><p class="projection-fullscreen-note" data-fullscreen-note role="status" hidden></p><div id="flex-project-content"></div></div></dialog>
 <p class="sr-only" id="flex-announce" aria-live="polite"></p>
 </body></html>
