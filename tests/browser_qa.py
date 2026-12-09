@@ -65,7 +65,7 @@ def click(page, selector):
 def class_select(page, name):
     if not page.locator("#class-choices").is_visible():
         click(page, "#toggle-classes")
-    page.locator("#class-choices button").get_by_text(name, exact=True).click()
+    page.locator('#class-choices button[data-choice="' + name + '"]').click()
     expect(page.locator("#current-class")).to_have_text(name)
 
 
