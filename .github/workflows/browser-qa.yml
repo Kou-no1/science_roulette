@@ -1,0 +1,46 @@
+name: Browser QA and teacher tutorials
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '**.html'
+      - '**.js'
+      - '**.css'
+      - 'manifest.webmanifest'
+      - 'tests/**'
+      - '.github/workflows/browser-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          python -m pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - name: Core regression tests
+        run: |
+          node tests/roulette-core.test.cjs
+          node tests/flexible-core.test.cjs
+          node tests/history-core.test.cjs
+          node tests/effects.test.cjs
+          node tests/sw.test.cjs
+      - name: Chromium integration and screen recordings
+        run: python tests/browser_qa.py --videos
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: science-roulette-browser-qa
+          path: qa-output/
+          if-no-files-found: warn
+          retention-days: 14
