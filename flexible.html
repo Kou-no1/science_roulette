@@ -20,11 +20,12 @@
 <section id="config-view" aria-labelledby="config-title">
 <h2 id="config-title" tabindex="-1">クラス・単元を選ぶ</h2>
 <div class="panel setting-pad">
- <div id="class-choices" class="class-grid" role="group" aria-label="クラス"></div>
+ <div class="class-current"><div><small>選択中のクラス</small><strong id="current-class">未指定</strong></div><button class="secondary" type="button" id="toggle-classes" aria-expanded="false" aria-controls="class-choices">クラスを変更する</button></div>
+ <div id="class-choices" class="class-grid" role="group" aria-label="クラス" hidden></div>
  <label class="unit-label" for="unit-name">単元名（任意・児童名は入力しない）</label>
  <input id="unit-name" class="unit-input" type="text" maxlength="80" autocomplete="off" placeholder="例：物のとけ方">
  <p class="muted">クラスごとの人数・追加役割を保存します。欠席番号は次回起動時やクラス変更時に出席へ戻ります。</p>
- <div class="actions"><button class="secondary" id="flex-history" type="button">このクラスの履歴を見る</button><button class="secondary" id="clear-absence" type="button">全員出席に戻す</button></div>
+ <div class="actions"><button class="secondary" id="flex-latest" type="button" disabled>前回の結果を表示する</button><button class="secondary" id="flex-history" type="button">このクラスの履歴を見る</button><button class="secondary" id="clear-absence" type="button">全員出席に戻す</button></div>
  <details><summary>先生用：履歴のバックアップ・復元</summary><div class="actions"><button class="secondary" type="button" id="flex-backup">JSONでバックアップ</button><button class="secondary" type="button" id="flex-restore">バックアップを復元</button><input id="flex-file" type="file" accept=".json,application/json" hidden></div><button id="flex-clear" class="danger" type="button">このクラスの履歴だけ消す</button></details>
 </div>
 <h2>1. 抽選する範囲</h2>
@@ -36,7 +37,7 @@
 <h3>班の数</h3><div id="group-count" class="choice-grid" role="group" aria-label="班の数"></div>
 <p class="muted">班を選び、人数・欠席・追加役割を個別に設定します。</p>
 <div id="group-tabs" class="choice-grid" role="group" aria-label="設定する班"></div>
-<button class="secondary" type="button" id="apply-all">現在の班の設定を全班にコピーする</button>
+<div class="actions"><button class="secondary" type="button" id="apply-structure">人数・追加役割だけ全班にコピー</button><button class="secondary" type="button" id="apply-all">欠席も含めて全班にコピー</button></div><p class="muted">欠席状況は班ごとに異なるため、通常は人数・役割だけをコピーしてください。</p>
 </div>
 <div class="panel setting-pad">
 <h2 id="member-title">2. この班の人数と出席者</h2>
@@ -68,7 +69,7 @@
 <button class="primary-button" type="button" id="return-config">設定に戻る</button>
 </div>
 </section>
-<footer>班の役割ルーレット v2.3<p id="pwa-status" class="pwa-status" role="status" hidden></p><a href="./guide.html" class="guide-link">使い方・オフライン利用について</a></footer>
+<footer>班の役割ルーレット v2.3.1<p id="pwa-status" class="pwa-status" role="status" hidden></p><a href="./guide.html" class="guide-link">使い方・オフライン利用について</a></footer>
 </main>
 <dialog id="flex-history-dialog" aria-labelledby="flex-history-title"><div class="dialog-head"><h2 id="flex-history-title">抽選履歴</h2><button class="secondary" type="button" id="close-flex-history">閉じる</button></div><label class="toggle"><input id="unit-filter" type="checkbox"> 現在の単元だけ表示</label><div id="flex-history-list"></div></dialog>
 <dialog id="flex-project-dialog" aria-labelledby="flex-project-title"><div class="dialog-head"><h2 id="flex-project-title">役割分担</h2><button class="secondary" type="button" id="close-flex-project">閉じる</button></div><div id="flex-project-content"></div></dialog>

@@ -25,10 +25,15 @@ function bootFlexible(){
  function setCurrent(c){if(scope==="single")single=c;else groups[selected]=c;}
  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;}
  function button(label,pressed,action){const b=el("button","",label);b.type="button";b.setAttribute("aria-pressed",String(pressed));b.addEventListener("click",action);return b;}
- function replaceChoices(id,items,selectedValue,action){const target=$(id);const focused=target.contains(document.activeElement)?document.activeElement?.dataset?.choice:undefined;target.replaceChildren();for(const [value,label] of items){const b=button(label,value===selectedValue,()=>{action(value);saveSettings();render();});b.dataset.choice=String(value);target.append(b);if(focused===String(value))b.focus({preventScroll:true});}}
+ function replaceChoices(id,items,selectedValue,action){const target=$(id);const focused=target.contains(document.activeElement)?document.activeElement?.dataset?.choice:undefined;target.replaceChildren();for(const [value,label] of items){const b=button(label,value===selectedValue,()=>{action(value);saveSettings();render();});b.dataset.choice=String(value);target.append(b);if(focused===String(value)&&!target.hidden)b.focus({preventScroll:true});}}
  function render(){
   const c=current();
-  replaceChoices("class-choices",hc.CLASSES.map(k=>[k,k]),data.selected,k=>{data=hc.select(data,k);loadSettings();});
+  $("current-class").textContent=data.selected;
+  $("flex-latest").disabled=hc.get(data).history.length===0;
+  replaceChoices("class-choices",hc.CLASSES.map(k=>[k,k]),data.selected,k=>{
+   if(k!==data.selected){saveSettings();data=hc.select(data,k);loadSettings();}
+   setClassPanel(false);$("toggle-classes").focus({preventScroll:true});
+  });
   for(const b of document.querySelectorAll("[data-scope]"))b.setAttribute("aria-pressed",String(b.dataset.scope===scope));
   $("batch-settings").hidden=scope!=="batch";
   replaceChoices("group-count",Array.from({length:8},(_,i)=>[i+1,(i+1)+"班"]),groupCount,n=>{groupCount=n;selected=Math.min(selected,n-1);});
@@ -59,6 +64,12 @@ function bootFlexible(){
   $("draw").textContent=scope==="batch"?groupCount+"班まとめて抽選する":"役割を抽選する";
  }
  for(const r of core.baseRoles){const row=el("div","role-row"),icon=el("span","role-icon",r.icon),copy=el("div");icon.setAttribute("aria-hidden","true");copy.append(el("strong","",r.name),el("p","",r.desc));row.append(icon,copy);$("base-roles").append(row);}
+ function setClassPanel(open){$("class-choices").hidden=!open;$("toggle-classes").setAttribute("aria-expanded",String(open));$("toggle-classes").textContent=open?"クラス一覧を閉じる":"クラスを変更する";}
+ $("toggle-classes").addEventListener("click",()=>setClassPanel($("class-choices").hidden));
+ $("apply-structure").addEventListener("click",()=>{
+  if(!window.confirm("表示中の班の人数・追加役割を全"+groupCount+"班にコピーしますか？ 各班の欠席番号は人数の範囲内で維持します。"))return;
+  const c=current();groups=groups.map((g,i)=>i<groupCount?{size:c.size,absent:g.absent.filter(n=>n<=c.size),extraIds:c.extraIds.slice()}:g);saveSettings();render();
+ });
  for(const b of document.querySelectorAll("[data-scope]"))b.addEventListener("click",()=>{scope=b.dataset.scope;saveSettings();render();});
  $("apply-all").addEventListener("click",()=>{if(!window.confirm("表示中の班の人数・欠席・追加役割で、全"+groupCount+"班の設定を置き換えますか？"))return;const c=current();groups=groups.map((g,i)=>i<groupCount?{size:c.size,absent:c.absent.slice(),extraIds:c.extraIds.slice()}:g);saveSettings();render();});
  function buildResults(root){
@@ -117,6 +128,7 @@ function bootFlexible(){
    const b=el("button","secondary","結果を表示する");b.type="button";b.addEventListener("click",()=>{results=r.results;recordScope=r.scope;recordUnit=r.unit;recordClass=data.selected;recordTime=r.time;closeDialog("flex-history-dialog");showResults();});row.append(b);root.append(row);
   }
  }
+ $("flex-latest").addEventListener("click",()=>{const r=hc.get(data).history[0];if(!r)return;saveSettings();results=r.results;recordScope=r.scope;recordUnit=r.unit;recordClass=data.selected;recordTime=r.time;showResults();});
  $("flex-history").addEventListener("click",()=>{saveSettings();renderHistory();openDialog("flex-history-dialog");});
  $("unit-filter").addEventListener("change",renderHistory);
  $("close-flex-history").addEventListener("click",()=>closeDialog("flex-history-dialog"));

@@ -1,6 +1,6 @@
 "use strict";
 // Increment the cache release for EVERY changed app shell file.
-const VERSION="2.3.0";
+const VERSION="2.3.1";
 const SCOPE=new URL(self.registration.scope);
 const PREFIX="manabitane-science-roulette:"+SCOPE.href+":";
 const CACHE=PREFIX+VERSION;

@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path");
 async function testSW(source,knownFiles,URLImpl){
- const SCOPE="https://example.github.io/science_roulette/",prefix="manabitane-science-roulette:"+SCOPE+":",cacheName=prefix+"2.3.0";
+ const SCOPE="https://example.github.io/science_roulette/",prefix="manabitane-science-roulette:"+SCOPE+":",cacheName=prefix+"2.3.1";
  let n=0;function ok(v,msg){if(!v)throw Error(msg);n++;}
  function harness(fail=false){
   let records=new Map(),handlers={},network=0;
